@@ -483,8 +483,11 @@
       '<li>가입비는 처음 시작할 때 한 번만 내요.</li>' +
       '<li>해외 카드 결제 시 참고 표기는 <b>USD ' + USD_SIGNUP_REF + ' signup + USD ' + USD_REF + ' / month</b> (KRW ' + SIGNUP_FEE_TEXT + ' signup + KRW ' + FEE_TEXT + ' / month)예요.</li>' +
       '<li>멤버십이 끝나면(또는 해지하면) 기간이 끝나는 날부터 글 · 댓글 · 좋아요 · 업로드가 막혀요. 이미 올린 글은 그대로 남아요.</li>' +
-      '<li>환불은 결제 전 안내 화면과 전자상거래법 기준에 따라요.</li>' +
+      '<li><b>정기결제(자동 갱신)</b> : 월 갱신비는 등록한 결제수단으로 결제일마다 자동 결제돼요. 국내 카드는 토스페이먼츠 / 포트원(PortOne) 빌링(정기결제), 해외 카드는 PayPal Subscriptions · Gumroad Membership을 이용해요. 결제 금액이 바뀌면 바뀐 금액이 적용되는 결제일 7일 전까지 알려 드려요.</li>' +
+      '<li><b>해지 방법</b> : 다음 결제일 전까지 운영자에게 해지 요청을 하거나, 결제 수단(PayPal · Gumroad 구독 관리, 카드사 자동결제 설정)에서 정기결제를 취소하면 돼요. 해지하면 다음 결제일부터 결제가 멈추고 이미 결제한 기간이 끝나는 날까지는 그대로 이용할 수 있어요.</li>' +
+      '<li><b>환불 기준</b> : 멤버십 기능(글 · 댓글 작성 등)을 한 번도 이용하지 않았으면 결제일부터 7일 이내에 전액 환불해요. 이용을 시작한 뒤에는 해지 요청일까지 이용한 기간에 해당하는 금액을 빼고 남은 기간만큼 환불해요. 가입비는 서비스 이용을 시작한 뒤에는 환불되지 않아요(운영자 귀책 사유는 예외). 중복 결제 · 결제 오류는 전액 환불해요. 자세한 내용은 <a href="refund.html" target="_blank" rel="noopener">환불 및 정기구독 해지 정책</a>에서 확인해요.</li>' +
       '</ul>' +
+      '<p class="text-muted" style="font-size:12px">최종 수정: 2027년 1월 1일</p>' +
       '</div>' +
       '<div class="modal-actions"><button type="button" class="btn primary" data-action="close-modal">확인했어요</button></div>'
     );
@@ -498,13 +501,13 @@
       '<li><b>수집 항목</b> : 이메일, 이름, 아이디(@), 프로필 사진(선택), 소개글(선택), 게시물 · 댓글 · 좋아요 · 저장 · 팔로우 기록, 결제 참조번호와 결제 수단 이름</li>' +
       '<li><b>수집 목적</b> : 회원 구분, 로그인 유지, 게시물 · 댓글 표시, 멤버십 결제 확인, 신고 처리</li>' +
       '<li><b>보관 장소</b> : 서버 모드에서는 Supabase 데이터베이스 · 스토리지에, 체험(데모) 모드에서는 이 브라우저 저장소(localStorage)에만 저장해요.</li>' +
-      '<li><b>결제 정보</b> : 카드 번호는 이 앱에 저장하지 않아요. 카드 결제는 결제 대행사(토스페이먼츠 · 포트원 또는 Stripe) 페이지에서 처리하고, 이 앱에는 결제 참조번호만 남겨요.</li>' +
+      '<li><b>결제 정보</b> : 카드 번호는 이 앱에 저장하지 않아요. 카드 결제는 결제 대행사(국내 토스페이먼츠 / 포트원(PortOne), 해외 PayPal / Gumroad) 페이지에서 처리하고, 이 앱에는 결제 참조번호만 남겨요. 빌링키 · 구독 ID 같은 민감한 결제 정보는 공개 프로필이 아니라 비공개 결제 테이블에만 저장해요.</li>' +
       '<li><b>제3자 제공</b> : 하지 않아요. 다만 글은 누구나 볼 수 있도록 공개돼요.</li>' +
       '<li><b>쿠키 · 광고</b> : 추적 쿠키와 광고를 쓰지 않아요. 로그인 유지에 필요한 값만 브라우저에 저장해요.</li>' +
       '<li><b>이용자 권리</b> : 프로필 수정, 게시물 삭제, 댓글 삭제를 직접 할 수 있고, 회원 탈퇴와 데이터 삭제는 운영자에게 요청할 수 있어요.</li>' +
       '<li><b>문의</b> : Cielthea 운영자</li>' +
       '</ul>' +
-      '<p class="text-muted" style="font-size:12px">최종 수정: 2026년 12월 27일</p>' +
+      '<p class="text-muted" style="font-size:12px">최종 수정: 2027년 1월 1일</p>' +
       '</div>' +
       '<div class="modal-actions"><button type="button" class="btn primary" data-action="close-modal">확인했어요</button></div>'
     );
@@ -684,7 +687,7 @@
         '<div style="margin-top:8px"><button type="button" class="btn gold small block" data-action="demo-pay">' + (firstPay ? '가입비 + 첫 달 결제 시뮬레이션 완료(테스트) · ' + FIRST_FEE_TEXT + '원' : '월 갱신 결제 시뮬레이션 완료(테스트) · ' + FEE_TEXT + '원') + '</button></div></div>';
     } else {
       var providerOptions = '';
-      ['토스페이먼츠 빌링키', '포트원 정기결제', 'Stripe 구독', '직접 입금'].forEach(function (p) {
+      ['토스페이먼츠 빌링키', '포트원 정기결제', 'PayPal 구독', 'Gumroad 멤버십', '직접 입금'].forEach(function (p) {
         providerOptions += '<option value="' + esc(p) + '">' + esc(p) + '</option>';
       });
       demoBox =
@@ -710,10 +713,10 @@
       (!activeNow && !firstPay ? '<div class="form-ok" style="margin:12px 18px 0">가입비 ' + SIGNUP_FEE_TEXT + '원은 이미 납부했어요. 이번 결제는 월 갱신비 ' + FEE_TEXT + '원이에요.</div>' : '') +
       (!activeNow && firstPay ? '<div class="form-ok" style="margin:12px 18px 0">첫 결제 금액은 가입비 ' + SIGNUP_FEE_TEXT + '원 + 첫 달 갱신비 ' + FEE_TEXT + '원 = <b>' + FIRST_FEE_TEXT + '원</b>이에요.</div>' : '') +
       '<div class="pay-methods">' +
-      '<div class="pay-method"><span class="pm-logo kr">KR</span><div class="pm-main"><b>한국 카드 정기결제</b><span>토스페이먼츠 빌링키 · 포트원 정기결제 (신용 · 체크카드)</span></div>' + krSlot + '</div>' +
-      '<div class="pay-method"><span class="pm-logo gl">USD</span><div class="pm-main"><b>해외 카드 결제</b><span>Stripe Subscriptions · 해외 Visa / Mastercard · USD ' + USD_SIGNUP_REF + ' signup + USD ' + USD_REF + ' / month</span></div>' + glSlot + '</div>' +
+      '<div class="pay-method"><span class="pm-logo kr">KR</span><div class="pm-main"><b>한국 카드 정기결제</b><span>토스페이먼츠 / 포트원(PortOne) 정기결제 · 빌링 (신용 · 체크카드)</span></div>' + krSlot + '</div>' +
+      '<div class="pay-method"><span class="pm-logo gl">USD</span><div class="pm-main"><b>해외 카드 결제</b><span>PayPal Subscriptions · Gumroad Membership · 해외 Visa / Mastercard · USD ' + USD_SIGNUP_REF + ' signup + USD ' + USD_REF + ' / month</span></div>' + glSlot + '</div>' +
       '</div>' +
-      '<p class="pay-slot-note">결제 링크가 연결되면 위 버튼으로 결제 페이지가 열려요. 카드 정보는 결제 대행사에서만 처리하고 이 앱에는 저장하지 않아요. <button type="button" class="link-btn" data-action="open-terms">이용 규정</button> · <button type="button" class="link-btn" data-action="open-privacy">개인정보 처리방침</button></p>' +
+      '<p class="pay-slot-note">결제 링크가 연결되면 위 버튼으로 결제 페이지가 열려요. 카드 정보는 결제 대행사에서만 처리하고 이 앱에는 저장하지 않아요. <button type="button" class="link-btn" data-action="open-terms">이용 규정</button> · <button type="button" class="link-btn" data-action="open-privacy">개인정보 처리방침</button> · <a class="link-btn" href="refund.html" target="_blank" rel="noopener">환불 및 정기구독 해지 정책</a></p>' +
       demoBox +
       '<div style="height:16px"></div>'
     );
