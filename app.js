@@ -13,8 +13,8 @@
   var SIGNUP_FEE_TEXT = SIGNUP_FEE.toLocaleString('ko-KR');
   var FIRST_FEE = SIGNUP_FEE + MEMBERSHIP_FEE;
   var FIRST_FEE_TEXT = FIRST_FEE.toLocaleString('ko-KR');
-  var USD_REF = 72;
-  var USD_SIGNUP_REF = 144;
+  var USD_REF = 80;
+  var USD_SIGNUP_REF = 150;
   var backend = window.CieltheaBackend.create();
 
   var state = {

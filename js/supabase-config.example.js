@@ -14,6 +14,6 @@ window.CIELTHEA_SUPABASE_CONFIG = {
 
   paymentLinks: {
     krCard: '',      // 예: 토스페이먼츠 / 포트원(PortOne) 정기결제 · 빌링 링크 (가입비 200,000원 + 월 100,000원)
-    globalCard: ''   // 예: PayPal Subscriptions · Gumroad Membership 링크 (KRW 200,000 + 100,000 / mo · USD 144 signup + USD 72 / mo)
+    globalCard: ''   // 예: PayPal Subscriptions · Gumroad Membership 링크 (KRW 200,000 + 100,000 / mo · USD 150 signup + USD 80 / mo)
   }
 };

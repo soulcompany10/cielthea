@@ -25,7 +25,7 @@ window.CIELTHEA_SUPABASE_CONFIG = {
 
   /* 실제 멤버십 결제 링크 (선택). 비워 두면 결제 버튼은 "연동 슬롯 준비됨" 안내만 보여 줍니다.
    *   krCard:     토스페이먼츠 / 포트원(PortOne) 정기결제 · 빌링 결제 링크 (한국 원화 카드, 가입비 200,000원 + 월 100,000원)
-   *   globalCard: PayPal Subscriptions · Gumroad Membership 결제 링크 (해외 카드, USD 144 signup + USD 72 / mo 참고)
+   *   globalCard: PayPal Subscriptions · Gumroad Membership 결제 링크 (해외 카드, USD 150 signup + USD 80 / mo 참고)
    */
   paymentLinks: {
     krCard: '',
