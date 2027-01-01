@@ -1,7 +1,7 @@
 {
   "name": "Cielthea",
   "short_name": "Cielthea",
-  "description": "Cielthea(시엘테아)는 하늘과 여신을 붙여 지은 이름의 프라이빗 비주얼 살롱입니다. 새 작업과 작업 과정을 사진으로 가장 먼저 만나는 비주얼 피드입니다.",
+  "description": "Cielthea(시엘테아)는 프라이빗 비주얼 피드 살롱입니다. 새 작업과 작업 과정을 사진으로 가장 먼저 만나는 비주얼 피드입니다.",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",

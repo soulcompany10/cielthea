@@ -22,7 +22,7 @@
     {
       id: 'seed-door',
       title: 'Cielthea, 오늘 문을 열었어요',
-      caption: '하늘과 여신, 두 단어를 붙여 지은 이름이에요. 닫혀 있던 아치 문을 천천히 열고, 앞으로 새 작품과 작업 과정을 이곳에 가장 먼저 올릴게요.',
+      caption: 'Cielthea는 프라이빗 비주얼 살롱이에요. 닫혀 있던 아치 문을 천천히 열고, 앞으로 새 작품과 작업 과정을 이곳에 가장 먼저 올릴게요.',
       hashtags: ['Cielthea', '시엘테아', '첫인사'],
       categories: ['Notice'],
       brand: 'Cielthea',
@@ -31,19 +31,6 @@
       ],
       cta: { label: '', url: '', shop: '' },
       createdAt: '2027-01-01T18:00:00+09:00'
-    },
-    {
-      id: 'seed-dawn-sky',
-      title: '새벽 하늘과 구름의 색 기록',
-      caption: '밤이 끝나고 하늘이 가장 옅어지는 시간의 하늘이에요. 짙은 남색 위로 분홍빛과 샴페인 골드가 한 겹씩 번져요. 아침에 창을 열면 제일 먼저 보는 색이에요.',
-      hashtags: ['Cielthea', 'Sky', '새벽하늘'],
-      categories: ['Sky'],
-      brand: 'Cielthea',
-      media: [
-        { type: 'image', url: 'assets/posts/ciel02-dawn-sky.webp', width: 1000, height: 1000 }
-      ],
-      cta: { label: '', url: '', shop: '' },
-      createdAt: '2026-12-31T06:10:00+09:00'
     },
     {
       id: 'seed-salon-gold',
@@ -96,19 +83,6 @@
       ],
       cta: { label: '', url: '', shop: '' },
       createdAt: '2026-12-27T15:10:00+09:00'
-    },
-    {
-      id: 'seed-night-window',
-      title: '별이 뜨는 밤의 창가 실루엣',
-      caption: '아치 창 너머로 짙은 남색 밤하늘이 열려 있어요. 창가에 놓인 흰 장미와 촛불이 별빛과 나란히 앉아 있어요. 불을 낮추고 이 창을 오래 바라보는 밤이 좋아요.',
-      hashtags: ['Cielthea', 'Sky', 'NightWindow'],
-      categories: ['Sky'],
-      brand: 'Cielthea',
-      media: [
-        { type: 'image', url: 'assets/posts/ciel07-night-window.webp', width: 1000, height: 1000 }
-      ],
-      cta: { label: '', url: '', shop: '' },
-      createdAt: '2026-12-26T22:00:00+09:00'
     }
   ];
 
@@ -121,26 +95,21 @@
   /* 데모 시드 댓글 */
   var DEMO_COMMENTS = [
     { id: 'c-demo-1', postId: 'seed-winter-roses', userId: 'u-demo-mira', body: '서리 앉은 장미가 정말 고와요. 겨울에 이런 꽃을 볼 줄 몰랐어요.', createdAt: '2026-12-29T13:12:00+09:00' },
-    { id: 'c-demo-2', postId: 'seed-dawn-sky', userId: 'u-demo-jun', body: '새벽 하늘 색이 그대로 담겨 있네요.', createdAt: '2026-12-31T08:40:00+09:00' },
     { id: 'c-demo-3', postId: 'seed-marble-perfume', userId: 'u-demo-mira', body: '대리석 위 무지갯빛이 예뻐요.', createdAt: '2026-12-28T18:02:00+09:00' }
   ];
 
   /* 데모 시드 좋아요 (userIds) */
   var DEMO_LIKES = [
     { postId: 'seed-door', userId: 'u-demo-mira' },
-    { postId: 'seed-dawn-sky', userId: 'u-demo-mira' },
-    { postId: 'seed-dawn-sky', userId: 'u-demo-jun' },
     { postId: 'seed-salon-gold', userId: 'u-demo-mira' },
     { postId: 'seed-winter-roses', userId: 'u-demo-mira' },
     { postId: 'seed-winter-roses', userId: 'u-demo-jun' },
     { postId: 'seed-marble-perfume', userId: 'u-demo-mira' },
     { postId: 'seed-marble-perfume', userId: 'u-demo-jun' },
-    { postId: 'seed-ivory-invitation', userId: 'u-demo-jun' },
-    { postId: 'seed-night-window', userId: 'u-demo-mira' },
-    { postId: 'seed-night-window', userId: 'u-demo-jun' }
+    { postId: 'seed-ivory-invitation', userId: 'u-demo-jun' }
   ];
 
-  var CATEGORIES = ['Notice', 'Sky', 'Space', 'Botanical', 'Object', 'Salon'];
+  var CATEGORIES = ['Notice', 'Space', 'Botanical', 'Object', 'Salon'];
   var BRANDS = ['Cielthea'];
 
   var SEED = {

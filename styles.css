@@ -571,7 +571,7 @@ img, video, iframe { max-width: 100%; display: block; }
 .avatar.bg-blush { background: linear-gradient(135deg, #FDEAF0, #F7CDDC); color: #9A4E6C; }
 .avatar.bg-lavender { background: linear-gradient(135deg, #EFEBFF, #D9D0FA); color: #5445B5; }
 .avatar.bg-mint { background: linear-gradient(135deg, #E6F5EE, #C5E7D8); color: #2F6E57; }
-.avatar.bg-sky { background: linear-gradient(135deg, #E7F1FC, #C6DDF6); color: #356392; }
+.avatar.bg-blue { background: linear-gradient(135deg, #E7F1FC, #C6DDF6); color: #356392; }
 .avatar.bg-gold { background: linear-gradient(135deg, #F6E9C9, #E0C27C); color: #6E5220; }
 
 .avatar.xxl { width: 124px; height: 124px; font-size: 34px; }
@@ -601,7 +601,7 @@ img, video, iframe { max-width: 100%; display: block; }
 .swatch.bg-swatch.bg-blush, .swatch.bg-blush { background: linear-gradient(135deg, #FDEAF0, #F7CDDC); }
 .swatch.bg-swatch.bg-lavender, .swatch.bg-lavender { background: linear-gradient(135deg, #EFEBFF, #D9D0FA); }
 .swatch.bg-swatch.bg-mint, .swatch.bg-mint { background: linear-gradient(135deg, #E6F5EE, #C5E7D8); }
-.swatch.bg-swatch.bg-sky, .swatch.bg-sky { background: linear-gradient(135deg, #E7F1FC, #C6DDF6); }
+.swatch.bg-swatch.bg-blue, .swatch.bg-blue { background: linear-gradient(135deg, #E7F1FC, #C6DDF6); }
 .swatch.bg-swatch.bg-gold, .swatch.bg-gold { background: linear-gradient(135deg, #F6E9C9, #E0C27C); }
 .swatch.f-swatch.f-gold, .swatch.f-gold { background: linear-gradient(135deg, #F3DFA8, #B08D4F 45%, #F7E7BC 70%, #9C7A3C); }
 .swatch.f-swatch.f-rose, .swatch.f-rose { background: linear-gradient(135deg, #FADCE6, #E7A2BB); }

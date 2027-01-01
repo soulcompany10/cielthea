@@ -27,7 +27,7 @@
 
   var LS_DB = 'cielthea_db_v1';
   var LS_SESSION = 'cielthea_session_v1';
-  var SEED_VERSION = 'cielthea-q-2027-01-01';
+  var SEED_VERSION = 'cielthea-q-2027-01-01d';
   var STORAGE_BUCKET = 'media';
   var DEFAULT_SIGNUP_FEE = 100000;
   var DEFAULT_FEE = 50000;
@@ -131,7 +131,7 @@
   }
 
   var AVATAR_FRAMES = ['none', 'gold', 'rose', 'lavender', 'mint', 'peach', 'violet'];
-  var AVATAR_BGS = ['none', 'cream', 'blush', 'lavender', 'mint', 'sky', 'gold'];
+  var AVATAR_BGS = ['none', 'cream', 'blush', 'lavender', 'mint', 'blue', 'gold'];
   var AVATAR_DECOS = ['flower', 'ribbon', 'crown', 'star', 'heart', 'clover', 'moon', 'sparkle'];
 
   function normalizeAvatarStyle(v) {
