@@ -29,9 +29,9 @@
   var LS_SESSION = 'cielthea_session_v1';
   var SEED_VERSION = 'cielthea-q-2027-01-01f';
   var STORAGE_BUCKET = 'media';
-  var DEFAULT_SIGNUP_FEE = 100000;
-  var DEFAULT_FEE = 50000;
-  var DEFAULT_PLAN = 'signup100k_monthly50k';
+  var DEFAULT_SIGNUP_FEE = 200000;
+  var DEFAULT_FEE = 100000;
+  var DEFAULT_PLAN = 'signup200k_monthly100k';
   var SUB_PERIOD_MS = 30 * 24 * 60 * 60 * 1000;
 
   var POST_SELECT = [
@@ -549,7 +549,7 @@
   };
 
   /* 체험 모드 전용: 멤버십 결제를 흉내 내어 30일짜리 활동 회원으로 바꿉니다. 실제 돈은 나가지 않습니다.
-     첫 결제면 가입비(100,000원) 납부도 함께 기록하고, 그다음부터는 월 갱신(50,000원)만 이어집니다. */
+     첫 결제면 가입비(200,000원) 납부도 함께 기록하고, 그다음부터는 월 갱신(100,000원)만 이어집니다. */
   LocalBackend.prototype.simulateDemoPayment = async function (provider) {
     var me = this._me();
     if (!me) throw appError('AUTH_REQUIRED', '먼저 로그인해 주세요.');

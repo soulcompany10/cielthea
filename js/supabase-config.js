@@ -17,15 +17,15 @@ window.CIELTHEA_SUPABASE_CONFIG = {
   anonKey: '',
 
   /* 멤버십 요금 (원). DB 기본값도 같습니다
-   *   signup_fee_amount = 100000, membership_amount = 50000, membership_plan = 'signup100k_monthly50k'
-   * 처음 가입할 때 가입비 100,000원(1회) + 첫 달 갱신비 50,000원 = 합계 150,000원,
-   * 그다음부터는 30일마다 월 갱신비 50,000원입니다. */
-  signupFee: 100000,
-  membershipFee: 50000,
+   *   signup_fee_amount = 200000, membership_amount = 100000, membership_plan = 'signup200k_monthly100k'
+   * 처음 가입할 때 가입비 200,000원(1회) + 첫 달 갱신비 100,000원 = 합계 300,000원,
+   * 그다음부터는 30일마다 월 갱신비 100,000원입니다. */
+  signupFee: 200000,
+  membershipFee: 100000,
 
   /* 실제 멤버십 결제 링크 (선택). 비워 두면 결제 버튼은 "연동 슬롯 준비됨" 안내만 보여 줍니다.
-   *   krCard:     토스페이먼츠 / 포트원(PortOne) 정기결제 · 빌링 결제 링크 (한국 원화 카드, 가입비 100,000원 + 월 50,000원)
-   *   globalCard: PayPal Subscriptions · Gumroad Membership 결제 링크 (해외 카드, USD 72 signup + USD 36 / mo 참고)
+   *   krCard:     토스페이먼츠 / 포트원(PortOne) 정기결제 · 빌링 결제 링크 (한국 원화 카드, 가입비 200,000원 + 월 100,000원)
+   *   globalCard: PayPal Subscriptions · Gumroad Membership 결제 링크 (해외 카드, USD 144 signup + USD 72 / mo 참고)
    */
   paymentLinks: {
     krCard: '',
