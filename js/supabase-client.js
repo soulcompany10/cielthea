@@ -27,6 +27,7 @@
 
   var LS_DB = 'cielthea_db_v1';
   var LS_SESSION = 'cielthea_session_v1';
+  var SEED_VERSION = 'cielthea-q-2027-01-01';
   var STORAGE_BUCKET = 'media';
   var DEFAULT_SIGNUP_FEE = 100000;
   var DEFAULT_FEE = 50000;
@@ -293,7 +294,7 @@
     if (ls) {
       try { parsed = JSON.parse(ls.getItem(LS_DB) || 'null'); } catch (e) { parsed = null; }
     }
-    if (parsed && parsed.version === 1 && Array.isArray(parsed.profiles)) {
+    if (parsed && parsed.version === 1 && parsed.seedVersion === SEED_VERSION && Array.isArray(parsed.profiles)) {
       this.db = parsed;
       this._migrate();
     } else {
@@ -305,6 +306,7 @@
 
   LocalBackend.prototype._migrate = function () {
     var db = this.db;
+    db.seedVersion = SEED_VERSION;
     ['profiles', 'posts', 'likes', 'comments', 'bookmarks', 'follows', 'reports', 'guestbook', 'auth'].forEach(function (k) {
       if (!Array.isArray(db[k])) db[k] = [];
     });
@@ -378,7 +380,7 @@
     ];
 
     return {
-      version: 1, seededAt: nowIso(),
+      version: 1, seedVersion: SEED_VERSION, seededAt: nowIso(),
       profiles: profiles, auth: auth, posts: posts, likes: likes, comments: comments,
       bookmarks: [], follows: follows, reports: [], guestbook: guestbook, session: null
     };
