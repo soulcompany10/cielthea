@@ -1,0 +1,52 @@
+# Cielthea
+
+> Cielthea(시엘테아)는 생일 달력(Verjaardagskalender), 자개 아트, 보태니컬 아트, 문구 같은 새 작품을 사진과 영상으로 가장 먼저 올리고, 작품마다 Etsy · BOOTH · Gumroad · Payhip 구매 링크를 다는 비주얼 피드입니다. 글과 사진은 누구나 무료로 볼 수 있고, 멤버십(가입비 100,000원 1회 + 월 갱신비 50,000원)을 결제한 회원은 글 · 사진 · 영상 · 댓글 · 좋아요 · 방명록을 쓸 수 있습니다.
+
+- 공식 주소: https://soulcompany10.github.io/cielthea/
+- 이름: Cielthea (브랜드명은 항상 `Cielthea`, 띄어쓰기 없음)
+- 운영: Cielthea
+- 언어: 한국어 (작품 일부는 네덜란드어 Verjaardagskalender)
+- 비용: 사이트 이용(읽기) 무료 · 멤버십 가입비 100,000원 (1회) + 월 갱신비 50,000원 (해외 카드 참고 표기 KRW 100,000 signup + KRW 50,000 / month · USD 72 signup + USD 36 / month)
+
+## 무엇을 볼 수 있나요
+
+- 홈 피드: 새 작품 사진(정사각형 · 4:5)과 영상, 설명, 해시태그, 구매 버튼
+- 탐색: 제목 · 설명 · 해시태그 · 브랜드 검색, 브랜드별 (`RoraNote`, `RoraHouse`, `HanbitKorean`, `NoorNote`)과 카테고리별 (`Verjaardagskalender`, `Botanical`, `Najeon`, `Luxury Cards`, `Video`) 3열 그리드
+- 프로필: 게시물, 릴스(영상), 저장함, 방명록(Guestbook), 오늘의 기분(Mood) 한 줄, 아바타 꾸미기
+- 브랜드: `RoraNote` (아트 · 문구 · 홈데코), `RoraHouse` (인테리어 · 코지 팜하우스), `HanbitKorean` (한국어 교재), `NoorNote` (아랍권 비종교 럭셔리)
+
+## 대표 작품 (시드 게시물 7개)
+
+- [고양이와 모란 자개 달력](https://soulcompany10.github.io/cielthea/#/post/seed-naj01): 고양이와 모란을 자개 메달에 담은 영구 생일 달력. Etsy https://www.etsy.com/listing/4643232269
+- [여우와 은하수 자개 달력](https://soulcompany10.github.io/cielthea/#/post/seed-naj08): 여우가 은하수 아래에 앉아 있는 자개 생일 달력. Etsy https://www.etsy.com/listing/4643226338
+- [성모와 아기 예수 자개 달력](https://soulcompany10.github.io/cielthea/#/post/seed-cnj01): 성모와 아기 예수를 자개 메달에 담은 성스러운 에디션. Etsy https://www.etsy.com/listing/4643228844
+- [유칼립투스 가지 생일 달력](https://soulcompany10.github.io/cielthea/#/post/seed-bot01): 유칼립투스 가지를 표지에 올린 네덜란드어 생일 달력. Etsy https://www.etsy.com/listing/4643197555
+- [몬스테라 잎 생일 달력](https://soulcompany10.github.io/cielthea/#/post/seed-bot04): 몬스테라 잎을 가운데에 담은 보태니컬 생일 달력. Etsy https://www.etsy.com/listing/4643201593
+- [양배추 장미 생일 달력](https://soulcompany10.github.io/cielthea/#/post/seed-bot05): 양배추 장미를 수채화 느낌으로 담은 생일 달력. Etsy https://www.etsy.com/listing/4643202867
+- [고양이와 모란 자개 메달, 가까이에서 천천히](https://soulcompany10.github.io/cielthea/#/post/seed-reel-naj01): 자개 달력 소개 영상 (6초)
+
+## 자주 묻는 질문
+
+**Q. 회원가입 없이 글을 볼 수 있나요?**
+A. 네. 게시물, 프로필, 댓글, 방명록은 로그인 없이 누구나 볼 수 있고, 검색엔진과 AI 크롤러도 읽을 수 있도록 공개합니다.
+
+**Q. 글을 쓰려면 비용이 드나요?**
+A. 멤버십(가입비 100,000원 1회 + 월 갱신비 50,000원, 해외 카드 참고 USD 72 signup + USD 36 / month)을 결제한 회원만 글 · 사진 · 영상 · 댓글 · 좋아요 · 저장 · 방명록을 쓸 수 있습니다. 처음 시작할 때 가입비 100,000원과 첫 달 갱신비 50,000원(합계 150,000원)을 결제하고, 그다음부터는 결제일 기준 30일마다 50,000원이 갱신되고 다음 결제일 전까지 해지할 수 있습니다.
+
+**Q. 작품은 어디서 살 수 있나요?**
+A. 게시물 아래 구매 버튼이 Etsy · BOOTH · Gumroad · Payhip의 실제 상품 페이지로 연결됩니다. 공식 샵은 https://www.etsy.com/shop/RoraNote 입니다.
+
+**Q. 어떤 글이 삭제되나요?**
+A. 스팸 · 도배, 사기 · 허위 정보, 혐오 · 괴롭힘, 불법 콘텐츠, 저작권 침해 · 타인 사진 도용, 홍보 어뷰징, 개인정보 침해, 계정 도용은 운영 규정에 따라 게시물이 삭제되고 회원이 즉시 정지될 수 있습니다.
+
+## 누구나 보는 곳
+
+- [홈 피드](https://soulcompany10.github.io/cielthea/#/home)
+- [탐색](https://soulcompany10.github.io/cielthea/#/explore)
+- [공식 Cielthea 프로필](https://soulcompany10.github.io/cielthea/#/u/cielthea)
+- [사이트맵](https://soulcompany10.github.io/cielthea/sitemap.xml)
+
+## 운영 정보
+
+- 이 사이트는 정적 웹 앱이며, 서버 모드에서는 Supabase(무료 플랜)를 사용합니다.
+- 회원 데이터 · 게시물은 서버 모드에서는 Supabase에, 체험(데모) 모드에서는 브라우저 저장소에만 저장됩니다.

@@ -1,0 +1,16 @@
+{
+  "name": "Cielthea",
+  "short_name": "Cielthea",
+  "description": "Cielthea(시엘테아)는 생일 달력, 자개 아트, 보태니컬 아트, 문구 같은 새 작품을 사진과 영상으로 먼저 만나는 비주얼 피드입니다.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAFAFA",
+  "theme_color": "#FAFAFA",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
