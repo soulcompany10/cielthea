@@ -12,7 +12,7 @@
  * RLS(Row Level Security) 정책과 Storage 정책이 맡습니다.
  * (service_role 키는 절대 여기 넣지 마세요.)
  */
-window.RORANOTE_SUPABASE_CONFIG = {
+window.CIELTHEA_SUPABASE_CONFIG = {
   url: '',
   anonKey: '',
 

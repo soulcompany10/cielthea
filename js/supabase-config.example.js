@@ -5,7 +5,7 @@
  * 실제 값이 들어오기 전까지는 파일 안의 자리표시자(YOUR_...) 때문에
  * 앱이 자동으로 체험(데모) 모드로 동작합니다.
  */
-window.RORANOTE_SUPABASE_CONFIG = {
+window.CIELTHEA_SUPABASE_CONFIG = {
   url: 'https://YOUR-PROJECT-REF.supabase.co',
   anonKey: 'YOUR_SUPABASE_ANON_PUBLISHABLE_KEY',
 

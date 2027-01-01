@@ -123,7 +123,7 @@
     var url = typeof c.url === 'string' ? c.url.trim() : '';
     if (url && !/^https?:\/\//i.test(url)) url = '';
     return {
-      label: String(c.label || '').trim().slice(0, 40) || (url ? '구매하기' : ''),
+      label: String(c.label || '').trim().slice(0, 40) || (url ? '연결하기' : ''),
       url: url.slice(0, 500),
       shop: String(c.shop || '').trim().slice(0, 20)
     };
@@ -216,7 +216,7 @@
       caption: row.caption || '',
       hashtags: Array.isArray(row.hashtags) ? row.hashtags : [],
       categories: Array.isArray(row.categories) ? row.categories : [],
-      brand: row.brand || 'RoraNote',
+      brand: row.brand || 'Cielthea',
       media: Array.isArray(row.media) ? row.media : [],
       cta: row.cta || {},
       createdAt: row.created_at || row.createdAt || nowIso(),
@@ -325,7 +325,7 @@
   };
 
   LocalBackend.prototype._buildSeed = async function () {
-    var seed = global.RORA_SEED || {};
+    var seed = global.CIELTHEA_SEED || {};
     var official = clone(seed.officialProfile || {
       id: 'u-cielthea', handle: 'cielthea', displayName: 'Cielthea', bio: '', linkUrl: '', avatarUrl: '', role: 'admin'
     });
@@ -360,7 +360,7 @@
     var posts = (seed.posts || []).map(function (p) {
       return {
         id: p.id, userId: official.id, title: p.title, caption: p.caption,
-        hashtags: normalizeTags(p.hashtags), categories: p.categories || [], brand: p.brand || 'RoraNote',
+        hashtags: normalizeTags(p.hashtags), categories: p.categories || [], brand: p.brand || 'Cielthea',
         media: normalizeMedia(p.media), cta: normalizeCta(p.cta), createdAt: p.createdAt
       };
     });
@@ -373,7 +373,7 @@
     ];
 
     var guestbook = [
-      { id: 'g-demo-1', ownerId: official.id, authorId: 'u-demo-mira', body: '달력 너무 예뻐요! 응원할게요.', createdAt: '2026-12-22T10:00:00+09:00' },
+      { id: 'g-demo-1', ownerId: official.id, authorId: 'u-demo-mira', body: '첫 게시물 멋져요! 응원할게요.', createdAt: '2026-12-22T10:00:00+09:00' },
       { id: 'g-demo-2', ownerId: official.id, authorId: 'u-demo-jun', body: '새 작품 기다릴게요.', createdAt: '2026-12-24T18:30:00+09:00' }
     ];
 
@@ -615,7 +615,7 @@
     var post = {
       id: uid(), userId: me.id, title: title, caption: caption,
       hashtags: normalizeTags(input.hashtags), categories: Array.isArray(input.categories) ? input.categories.slice(0, 8) : [],
-      brand: input.brand || 'RoraNote', media: media, cta: normalizeCta(input.cta), createdAt: nowIso()
+      brand: input.brand || 'Cielthea', media: media, cta: normalizeCta(input.cta), createdAt: nowIso()
     };
     this.db.posts.unshift(post);
     this._save();
@@ -1135,7 +1135,7 @@
       caption: String(input.caption || '').trim().slice(0, 2000),
       hashtags: normalizeTags(input.hashtags),
       categories: Array.isArray(input.categories) ? input.categories.slice(0, 8) : [],
-      brand: input.brand || 'RoraNote',
+      brand: input.brand || 'Cielthea',
       media: media,
       cta: normalizeCta(input.cta)
     };
@@ -1409,7 +1409,7 @@
 
   function resolveConfig(explicit) {
     var raw = explicit || {};
-    var cfg = raw.cfg || global.RORANOTE_SUPABASE_CONFIG || {};
+    var cfg = raw.cfg || global.CIELTHEA_SUPABASE_CONFIG || {};
     var url = String(raw.url || cfg.url || '').trim().replace(/\/+$/, '');
     var key = String(raw.anonKey || cfg.anonKey || '').trim();
     var okUrl = /^https:\/\/[a-z0-9-]+\.supabase\.(co|in)$/i.test(url) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(url);
@@ -1417,7 +1417,7 @@
     return { enabled: okUrl && okKey, url: url, key: key, paymentLinks: cfg.paymentLinks || {}, membershipFee: cfg.membershipFee, signupFee: cfg.signupFee };
   }
 
-  var RoraBackend = {
+  var CieltheaBackend = {
     create: function (explicit) {
       var resolved = resolveConfig(explicit);
       var backend;
@@ -1444,6 +1444,6 @@
     DEFAULT_PLAN: DEFAULT_PLAN
   };
 
-  if (typeof module !== 'undefined' && module.exports) module.exports = RoraBackend;
-  global.RoraBackend = RoraBackend;
+  if (typeof module !== 'undefined' && module.exports) module.exports = CieltheaBackend;
+  global.CieltheaBackend = CieltheaBackend;
 })(typeof window !== 'undefined' ? window : globalThis);

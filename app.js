@@ -5,8 +5,8 @@
 (function () {
   'use strict';
 
-  var SEED = window.RORA_SEED || {};
-  var CFG = window.RORANOTE_SUPABASE_CONFIG || {};
+  var SEED = window.CIELTHEA_SEED || {};
+  var CFG = window.CIELTHEA_SUPABASE_CONFIG || {};
   var SIGNUP_FEE = (typeof CFG.signupFee === 'number' && CFG.signupFee > 0) ? CFG.signupFee : 100000;
   var MEMBERSHIP_FEE = (typeof CFG.membershipFee === 'number' && CFG.membershipFee > 0) ? CFG.membershipFee : 50000;
   var FEE_TEXT = MEMBERSHIP_FEE.toLocaleString('ko-KR');
@@ -15,7 +15,7 @@
   var FIRST_FEE_TEXT = FIRST_FEE.toLocaleString('ko-KR');
   var USD_REF = 36;
   var USD_SIGNUP_REF = 72;
-  var backend = window.RoraBackend.create();
+  var backend = window.CieltheaBackend.create();
 
   var state = {
     view: 'home',
@@ -469,13 +469,13 @@
       '<ul>' +
       '<li>글 · 사진 · 영상 · 댓글 · 좋아요 · 저장 · 팔로우는 <b>멤버십(가입비 ' + SIGNUP_FEE_TEXT + '원 1회 + 월 갱신비 ' + FEE_TEXT + '원)을 결제한 회원</b>(또는 관리자)만 할 수 있어요. 읽기는 누구나 무료예요.</li>' +
       '<li>올리는 사진과 영상은 <b>본인이 직접 만든 작품</b>이어야 해요.</li>' +
-      '<li>구매 버튼에는 실제 판매처(Etsy, BOOTH, Gumroad, Payhip)만 연결해요.</li>' +
+      '<li>연결 버튼에는 실제로 열 수 있는 주소만 연결해요.</li>' +
       '</ul>' +
       '<h3>3. 운영자가 하는 일</h3>' +
       '<ul>' +
       '<li>신고가 들어오면 운영자가 확인한 뒤 게시물 · 댓글을 삭제하거나 회원을 즉시 정지할 수 있어요.</li>' +
       '<li>정지된 회원은 글 · 사진 · 영상 · 댓글 · 좋아요 · 저장 · 업로드가 모두 막히고, 게시물은 운영자가 삭제해요.</li>' +
-      '<li>정지 · 탈퇴에 이의가 있으면 운영자(Etsy RoraNote 샵 메시지)로 알려 주세요.</li>' +
+      '<li>정지 · 탈퇴에 이의가 있으면 운영자에게 알려 주세요.</li>' +
       '</ul>' +
       '<h3>4. 멤버십 (가입비 + 월 갱신비)</h3>' +
       '<ul>' +
@@ -502,7 +502,7 @@
       '<li><b>제3자 제공</b> : 하지 않아요. 다만 글은 누구나 볼 수 있도록 공개돼요.</li>' +
       '<li><b>쿠키 · 광고</b> : 추적 쿠키와 광고를 쓰지 않아요. 로그인 유지에 필요한 값만 브라우저에 저장해요.</li>' +
       '<li><b>이용자 권리</b> : 프로필 수정, 게시물 삭제, 댓글 삭제를 직접 할 수 있고, 회원 탈퇴와 데이터 삭제는 운영자에게 요청할 수 있어요.</li>' +
-      '<li><b>문의</b> : Cielthea 운영자 (Etsy RoraNote 샵 메시지)</li>' +
+      '<li><b>문의</b> : Cielthea 운영자</li>' +
       '</ul>' +
       '<p class="text-muted" style="font-size:12px">최종 수정: 2026년 12월 27일</p>' +
       '</div>' +
@@ -772,10 +772,10 @@
     if (!isActiveMember(state.me)) { toast('멤버십(가입비 ' + SIGNUP_FEE_TEXT + '원 + 월 갱신비 ' + FEE_TEXT + '원)을 시작하면 글을 쓸 수 있어요.'); openPayModal(); return; }
     state.draft = { images: [], video: null, embed: null, processing: 0 };
     state.createBusy = false;
-    var catHtml = (SEED.categories || ['Verjaardagskalender', 'Botanical', 'Najeon', 'Luxury Cards']).map(function (c) {
+    var catHtml = (SEED.categories || ['Notice', 'Sky', 'Space', 'Botanical', 'Object', 'Salon']).map(function (c) {
       return '<label class="check-row" style="display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-2);padding:5px 10px;border-radius:999px;font-size:12.5px"><input type="checkbox" name="pcat" value="' + esc(c) + '" style="width:15px;height:15px;margin:0">' + esc(c) + '</label>';
     }).join(' ');
-    var brandHtml = (SEED.brands || ['RoraNote', 'RoraHouse', 'HanbitKorean', 'NoorNote']).map(function (b) {
+    var brandHtml = (SEED.brands || ['Cielthea']).map(function (b) {
       return '<option value="' + esc(b) + '">' + esc(b) + '</option>';
     }).join('');
 
@@ -790,14 +790,14 @@
       '<div id="draft-media" class="draft-media"></div>' +
       '<div id="draft-status" class="draft-status"></div>' +
       '<div class="form-body">' +
-      '<label class="field"><span>제목 (선택)</span><input type="text" id="p-title" maxlength="120" placeholder="예: 몬스테라 잎 생일 달력"></label>' +
+      '<label class="field"><span>제목 (선택)</span><input type="text" id="p-title" maxlength="120" placeholder="예: 새벽 하늘과 구름의 색 기록"></label>' +
       '<label class="field"><span>설명</span><textarea id="p-caption" maxlength="2000" placeholder="어떤 작품인지 편하게 적어 주세요. 해시태그는 아래 칸에 따로 적어도 돼요."></textarea></label>' +
-      '<label class="field"><span>해시태그 (띄어쓰기로 구분)</span><input type="text" id="p-tags" placeholder="Verjaardagskalender Botanical RoraNote"></label>' +
+      '<label class="field"><span>해시태그 (띄어쓰기로 구분)</span><input type="text" id="p-tags" placeholder="Cielthea Sky Botanical"></label>' +
       '<div class="field"><span>카테고리</span><div style="display:flex;gap:6px;flex-wrap:wrap">' + catHtml + '</div></div>' +
       '<label class="field"><span>브랜드</span><select id="p-brand">' + brandHtml + '</select></label>' +
       '<div class="field-row">' +
-      '<label class="field"><span>구매 버튼 이름</span><input type="text" id="p-cta-label" maxlength="40" value="Etsy에서 보기"></label>' +
-      '<label class="field"><span>상품 링크 (https://)</span><input type="url" id="p-cta-url" placeholder="https://www.etsy.com/listing/..." maxlength="500"></label>' +
+      '<label class="field"><span>연결 버튼 이름 (선택)</span><input type="text" id="p-cta-label" maxlength="40" placeholder="예: 예약하기"></label>' +
+      '<label class="field"><span>연결할 주소 (https://, 선택)</span><input type="url" id="p-cta-url" placeholder="https://..." maxlength="500"></label>' +
       '</div>' +
       '<label class="field"><span>영상 링크 (YouTube · Shorts, 선택)</span><input type="url" id="p-embed" placeholder="https://www.youtube.com/shorts/..." maxlength="500"><small>링크를 넣으면 자동으로 영상이 들어가요. 로컬 MP4 영상을 넣으면 그 영상이 먼저 쓰여요.</small></label>' +
       '</div>' +
@@ -976,12 +976,7 @@
   }
 
   function detectShop(url) {
-    var u = String(url || '').toLowerCase();
-    if (u.indexOf('etsy.com') !== -1) return 'Etsy';
-    if (u.indexOf('booth.pm') !== -1) return 'BOOTH';
-    if (u.indexOf('gumroad.com') !== -1) return 'Gumroad';
-    if (u.indexOf('payhip.com') !== -1) return 'Payhip';
-    return '';
+    try { return String(new URL(url).hostname || '').replace(/^www[.]/, ''); } catch (e) { return ''; }
   }
 
   function extFromBlob(blob) {
@@ -1010,7 +1005,7 @@
     var title = (document.getElementById('p-title').value || '').trim();
     var caption = (document.getElementById('p-caption').value || '').trim();
     var tags = (document.getElementById('p-tags').value || '').trim();
-    var brand = document.getElementById('p-brand').value || 'RoraNote';
+    var brand = document.getElementById('p-brand').value || 'Cielthea';
     var ctaLabel = (document.getElementById('p-cta-label').value || '').trim();
     var ctaUrl = (document.getElementById('p-cta-url').value || '').trim();
     var embedRaw = (document.getElementById('p-embed').value || '').trim();
@@ -1023,7 +1018,7 @@
     }
     if (!d.images.length && !d.video && !d.embed) { toast('사진이나 영상을 하나 이상 넣어 주세요.', 'err'); return; }
     if (!title && !caption) { toast('제목이나 설명을 적어 주세요.', 'err'); return; }
-    if (ctaUrl && !/^https?:\/\//i.test(ctaUrl)) { toast('상품 링크는 https:// 로 시작해야 해요.', 'err'); return; }
+    if (ctaUrl && !/^https?:\/\//i.test(ctaUrl)) { toast('연결할 주소는 https:// 로 시작해야 해요.', 'err'); return; }
 
     var btn = document.getElementById('p-submit');
     state.createBusy = true;
@@ -1052,7 +1047,7 @@
       var cta = { label: '', url: '', shop: '' };
       if (ctaUrl) {
         var shop = detectShop(ctaUrl);
-        cta = { label: ctaLabel || '구매하기', url: ctaUrl, shop: shop };
+        cta = { label: ctaLabel || '연결하기', url: ctaUrl, shop: shop };
       }
 
       setCreateStatus('게시하는 중...');
@@ -1394,7 +1389,7 @@
     var ctaHtml = '';
     if (post.cta && post.cta.url) {
       ctaHtml = '<div class="cta-row"><a class="cta-btn" href="' + esc(post.cta.url) + '" target="_blank" rel="noopener nofollow">' + ICON.bag +
-        '<span>' + esc(post.cta.label || '구매하기') + '</span>' +
+        '<span>' + esc(post.cta.label || '연결하기') + '</span>' +
         (post.cta.shop ? '<span class="shop">' + esc(post.cta.shop) + '</span>' : '') + '<span aria-hidden="true">↗</span></a></div>';
     }
 
@@ -1414,9 +1409,9 @@
       '<div class="who">' +
       '<div class="who-top"><span class="name">' + esc(a.displayName || a.handle) + '</span>' +
       (a.role === 'admin' ? '<span class="role-tag">공식</span>' : '') +
-      (post.brand && post.brand !== 'RoraNote' ? '<span class="brand-tag">' + esc(post.brand) + '</span>' : '') +
+      (post.brand && post.brand !== 'Cielthea' ? '<span class="brand-tag">' + esc(post.brand) + '</span>' : '') +
       '</div>' +
-      '<div class="sub">@' + esc(a.handle) + ' · ' + esc(post.brand || 'RoraNote') + ' · ' + esc(fmtTime(post.createdAt)) + '</div>' +
+      '<div class="sub">@' + esc(a.handle) + ' · ' + esc(post.brand || 'Cielthea') + ' · ' + esc(fmtTime(post.createdAt)) + '</div>' +
       '</div>' +
       '<div class="spacer"></div>' +
       '<div class="head-actions">' +
@@ -1475,7 +1470,7 @@
     if (!list.length) {
       html += state.hashtag
         ? '<div class="empty"><h3>#' + esc(state.hashtag) + ' 게시물이 아직 없어요</h3><p>다른 해시태그를 눌러 보거나 필터를 풀어 보세요.</p><button type="button" class="btn ghost small" data-action="clear-tag">필터 해제</button></div>'
-        : '<div class="empty"><h3>아직 게시물이 없어요</h3><p>첫 작품을 올려 보세요. 사진과 영상으로 작품을 보여 주고 구매 링크를 달 수 있어요.</p>' + (isActiveMember(state.me) ? '<button type="button" class="btn primary small" data-action="open-create">첫 게시물 만들기</button>' : '') + '</div>';
+        : '<div class="empty"><h3>아직 게시물이 없어요</h3><p>첫 작품을 올려 보세요. 사진과 영상으로 작품을 보여 주고 연결 링크를 달 수 있어요.</p>' + (isActiveMember(state.me) ? '<button type="button" class="btn primary small" data-action="open-create">첫 게시물 만들기</button>' : '') + '</div>';
     } else {
       html += '<div class="feed">' + list.map(renderCard).join('') + '</div>';
     }
@@ -1489,7 +1484,7 @@
     var brand = state.explore.brand;
     var cat = state.explore.category;
     return state.posts.filter(function (p) {
-      if (brand && brand !== 'All' && (p.brand || 'RoraNote') !== brand) return false;
+      if (brand && brand !== 'All' && (p.brand || 'Cielthea') !== brand) return false;
       if (cat && cat !== 'All') {
         if (cat === 'Video') { if (!anyVideo(p)) return false; }
         else {
@@ -1519,7 +1514,7 @@
     return '<button type="button" class="tile" data-action="open-post" data-id="' + esc(post.id) + '" aria-label="' + esc(post.title || '게시물 열기') + '">' +
       thumb +
       (anyVideo(post) ? '<span class="tile-badge">▶ 영상</span>' : '') +
-      '<span class="tile-brand">' + esc(post.brand || 'RoraNote') + '</span>' +
+      '<span class="tile-brand">' + esc(post.brand || 'Cielthea') + '</span>' +
       '<span class="tile-overlay">' + esc(post.title || '') + '</span>' +
       '</button>';
   }
@@ -1531,8 +1526,8 @@
   }
 
   function renderExplore() {
-    var brands = ['All'].concat(SEED.brands || ['RoraNote', 'RoraHouse', 'HanbitKorean', 'NoorNote']);
-    var cats = ['All', 'Verjaardagskalender', 'Botanical', 'Najeon', 'Luxury Cards', 'Video'];
+    var brands = ['All'].concat(SEED.brands || ['Cielthea']);
+    var cats = ['All'].concat(SEED.categories || ['Notice', 'Sky', 'Space', 'Botanical', 'Object', 'Salon']);
     var brandChips = brands.map(function (b) {
       return '<button type="button" class="chip ' + (state.explore.brand === b ? 'is-on' : '') + '" data-action="explore-brand" data-value="' + esc(b) + '">' + esc(b) + '</button>';
     }).join('');
@@ -1756,7 +1751,7 @@
       var a = p.author || {};
       return '<div class="admin-row">' +
         '<div class="row-main"><div class="row-title">' + esc(p.title || '(제목 없음)') + '</div>' +
-        '<div class="row-sub">@' + esc(a.handle || '') + ' · ' + esc(fmtDate(p.createdAt)) + ' · 좋아요 ' + (p.likes || []).length + ' · 댓글 ' + (p.comments || []).length + ' · 사진/영상 ' + (p.media || []).length + '개 · ' + esc(p.brand || 'RoraNote') + '</div></div>' +
+        '<div class="row-sub">@' + esc(a.handle || '') + ' · ' + esc(fmtDate(p.createdAt)) + ' · 좋아요 ' + (p.likes || []).length + ' · 댓글 ' + (p.comments || []).length + ' · 사진/영상 ' + (p.media || []).length + '개 · ' + esc(p.brand || 'Cielthea') + '</div></div>' +
         '<div class="row-actions"><button type="button" class="btn ghost small" data-action="open-post" data-id="' + esc(p.id) + '">열기</button>' +
         '<button type="button" class="btn danger small" data-action="admin-delete-post" data-id="' + esc(p.id) + '">삭제</button></div></div>';
     }).join('');
@@ -1764,7 +1759,7 @@
 
   function adminSeedHtml() {
     var isLocal = backend.mode === 'local';
-    var html = '<div class="panel-head"><h2>공식 시드 게시물</h2><span class="hint">' + (SEED.posts ? SEED.posts.length : 0) + '개 (사진 6 · 영상 1)</span></div>';
+    var html = '<div class="panel-head"><h2>공식 시드 게시물</h2><span class="hint">' + (SEED.posts ? SEED.posts.length : 0) + '개 (사진 7)</span></div>';
     if (isLocal) {
       html += '<div class="admin-row"><div class="row-main"><div class="row-title">체험(데모) 모드</div>' +
         '<div class="row-sub">공식 Cielthea 시드 게시물이 이미 들어 있어요. 이 브라우저의 체험 데이터를 처음 상태로 되돌리거나, JSON 백업을 내보내고 가져올 수 있어요.</div></div>' +
