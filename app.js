@@ -13,8 +13,10 @@
   var SIGNUP_FEE_TEXT = SIGNUP_FEE.toLocaleString('ko-KR');
   var FIRST_FEE = SIGNUP_FEE + MEMBERSHIP_FEE;
   var FIRST_FEE_TEXT = FIRST_FEE.toLocaleString('ko-KR');
-  var USD_REF = 80;
-  var USD_SIGNUP_REF = 150;
+  var USD_REF = 100;
+  var USD_SIGNUP_REF = 200;
+  var USD_FIRST_REF = USD_SIGNUP_REF + USD_REF;
+  var HOME_LOGO_URL = 'assets/avatar-cielthea.webp';
   var backend = window.CieltheaBackend.create();
 
   var state = {
@@ -483,7 +485,7 @@
       '<ul>' +
       '<li><b>가입비 ' + SIGNUP_FEE_TEXT + '원(1회) + 월 갱신비 ' + FEE_TEXT + '원</b> 멤버십이에요. 처음 시작할 때 가입비 ' + SIGNUP_FEE_TEXT + '원과 첫 달 갱신비 ' + FEE_TEXT + '원(합계 ' + FIRST_FEE_TEXT + '원)을 결제하고, 그다음부터는 결제일 기준 한 달(30일)마다 ' + FEE_TEXT + '원이 자동 결제돼요. 다음 결제일 전까지 언제든 해지할 수 있어요.</li>' +
       '<li>가입비는 처음 시작할 때 한 번만 내요.</li>' +
-      '<li>해외 카드 결제 시 참고 표기는 <b>USD ' + USD_SIGNUP_REF + ' signup + USD ' + USD_REF + ' / month</b> (KRW ' + SIGNUP_FEE_TEXT + ' signup + KRW ' + FEE_TEXT + ' / month)예요.</li>' +
+      '<li>해외 카드 결제 시 참고 표기는 <b>USD ' + USD_SIGNUP_REF + ' signup + USD ' + USD_REF + ' / month</b> (첫 결제 합계 USD ' + USD_FIRST_REF + ' · KRW ' + SIGNUP_FEE_TEXT + ' signup + KRW ' + FEE_TEXT + ' / month)예요.</li>' +
       '<li>멤버십이 끝나면(또는 해지하면) 기간이 끝나는 날부터 글 · 댓글 · 좋아요 · 업로드가 막혀요. 이미 올린 글은 그대로 남아 보기를 계속할 수 있어요.</li>' +
       '<li><b>정기결제(자동 갱신)</b> : 월 갱신비는 등록한 결제수단으로 결제일마다 자동 결제돼요. 국내 카드는 토스페이먼츠 / 포트원(PortOne) 빌링(정기결제), 해외 카드는 PayPal Subscriptions · Gumroad Membership을 이용해요. 결제 금액이 바뀌면 바뀐 금액이 적용되는 결제일 7일 전까지 알려 드려요.</li>' +
       '<li><b>해지 방법</b> : 다음 결제일 전까지 운영자에게 해지 요청을 하거나, 결제 수단(PayPal · Gumroad 구독 관리, 카드사 자동결제 설정)에서 정기결제를 취소하면 돼요. 해지하면 다음 결제일부터 결제가 멈추고 이미 결제한 기간이 끝나는 날까지는 그대로 이용할 수 있어요.</li>' +
@@ -671,12 +673,12 @@
     var firstPay = !signupDone;
     var krSlot, glSlot;
     if (links.krCard) {
-      krSlot = '<a class="btn primary small" href="' + esc(links.krCard) + '" target="_blank" rel="noopener">결제 페이지 열기</a>';
+      krSlot = '<a class="btn ghost small" href="' + esc(links.krCard) + '" target="_blank" rel="noopener">결제 페이지 열기</a>';
     } else {
       krSlot = '<span class="status-chip pending">연동 슬롯 준비됨</span>';
     }
     if (links.globalCard) {
-      glSlot = '<a class="btn primary small" href="' + esc(links.globalCard) + '" target="_blank" rel="noopener">결제 페이지 열기</a>';
+      glSlot = '<a class="btn gold small" href="' + esc(links.globalCard) + '" target="_blank" rel="noopener" aria-label="PayPal 구독 결제 페이지 열기">PayPal로 결제하기</a>';
     } else {
       glSlot = '<span class="status-chip pending">연동 슬롯 준비됨</span>';
     }
@@ -706,7 +708,7 @@
 
     return (
       '<div class="modal-head"><h2>멤버십 가입 · 월 갱신</h2><button type="button" class="modal-close" data-action="close-modal" aria-label="나중에 하기">' + ICON.close + '</button></div>' +
-      '<div class="pay-price"><div class="amount">' + FEE_TEXT + '<small>원 / 월</small></div><div class="usd">가입비 ' + SIGNUP_FEE_TEXT + '원 (1회) 별도 · 해외 카드 결제 시 참고 표기 · USD ' + USD_SIGNUP_REF + ' signup + USD ' + USD_REF + ' / month</div></div>' +
+      '<div class="pay-price"><div class="amount">' + FEE_TEXT + '<small>원 / 월</small></div><div class="usd">가입비 ' + SIGNUP_FEE_TEXT + '원 (1회) 별도 · 해외 카드 결제 시 참고 표기 · USD ' + USD_SIGNUP_REF + ' signup + USD ' + USD_REF + ' / month · 첫 결제 합계 USD ' + USD_FIRST_REF + '</div></div>' +
       '<div class="pay-plans" style="grid-template-columns:1fr">' +
       '<div class="pay-plan"><b>가입비 · ' + SIGNUP_FEE_TEXT + '원 (1회)</b><span>처음 시작할 때 한 번만 결제 · 첫 결제 합계 ' + FIRST_FEE_TEXT + '원 (가입비 + 첫 달 갱신비)</span></div>' +
       '<div class="pay-plan is-on"><b>월 갱신비 · 매월 ' + FEE_TEXT + '원</b><span>결제일 기준 30일마다 자동 갱신 · 다음 결제일 전까지 언제든 해지 · 글 · 사진 · 영상 · 댓글 · 좋아요 · 저장 이용</span></div>' +
@@ -715,8 +717,8 @@
       (!activeNow && !firstPay ? '<div class="form-ok" style="margin:12px 18px 0">가입비 ' + SIGNUP_FEE_TEXT + '원은 이미 납부했어요. 이번 결제는 월 갱신비 ' + FEE_TEXT + '원이에요.</div>' : '') +
       (!activeNow && firstPay ? '<div class="form-ok" style="margin:12px 18px 0">첫 결제 금액은 가입비 ' + SIGNUP_FEE_TEXT + '원 + 첫 달 갱신비 ' + FEE_TEXT + '원 = <b>' + FIRST_FEE_TEXT + '원</b>이에요.</div>' : '') +
       '<div class="pay-methods">' +
-      '<div class="pay-method"><span class="pm-logo kr">KR</span><div class="pm-main"><b>한국 카드 정기결제</b><span>토스페이먼츠 / 포트원(PortOne) 정기결제 · 빌링 (신용 · 체크카드)</span></div>' + krSlot + '</div>' +
-      '<div class="pay-method"><span class="pm-logo gl">USD</span><div class="pm-main"><b>해외 카드 결제</b><span>PayPal Subscriptions · Gumroad Membership · 해외 Visa / Mastercard · USD ' + USD_SIGNUP_REF + ' signup + USD ' + USD_REF + ' / month</span></div>' + glSlot + '</div>' +
+      '<div class="pay-method is-main"><span class="pm-logo gl">PP</span><div class="pm-main"><b>PayPal 해외 결제 <span class="pm-main-tag">1순위</span></b><span>PayPal Subscriptions · USD ' + USD_SIGNUP_REF + ' signup + USD ' + USD_REF + ' / month · 첫 결제 합계 USD ' + USD_FIRST_REF + ' · 해외 Visa / Mastercard</span></div>' + glSlot + '</div>' +
+      '<div class="pay-method"><span class="pm-logo kr">KR</span><div class="pm-main"><b>한국 카드 정기결제</b><span>토스페이먼츠 / 포트원(PortOne) 정기결제 · 빌링 (신용 · 체크카드) · 가입비 ' + SIGNUP_FEE_TEXT + '원 + 월 ' + FEE_TEXT + '원</span></div>' + krSlot + '</div>' +
       '</div>' +
       '<p class="pay-slot-note">결제 링크가 연결되면 위 버튼으로 결제 페이지가 열려요. 카드 정보는 결제 대행사에서만 처리하고 이 앱에는 저장하지 않아요. <button type="button" class="link-btn" data-action="open-terms">이용 규정</button> · <button type="button" class="link-btn" data-action="open-privacy">개인정보 처리방침</button> · <a class="link-btn" href="refund.html" target="_blank" rel="noopener">환불 및 정기구독 해지 정책</a></p>' +
       demoBox +
@@ -1459,6 +1461,19 @@
     return '<div class="notice"><span><b>멤버십을 시작해 주세요.</b> 가입비 ' + SIGNUP_FEE_TEXT + '원(1회) + 월 갱신비 ' + FEE_TEXT + '원 멤버십을 시작하면 글 · 사진 · 영상 작성과 댓글 · 좋아요 · 저장을 쓸 수 있어요. 보기는 계속 무료예요.</span><button type="button" class="btn gold small" data-action="open-pay">멤버십 시작하기</button></div>';
   }
 
+  function homeHeroHtml() {
+    return '<section class="home-hero" aria-labelledby="home-hero-name">' +
+      '<div class="home-hero-mark">' +
+        '<img src="' + esc(HOME_LOGO_URL) + '" alt="Cielthea 시엘테아 로고, 금빛 아치 문과 별" width="512" height="512" decoding="async" fetchpriority="high">' +
+      '</div>' +
+      '<div class="home-hero-copy">' +
+        '<p class="home-hero-kicker">프라이빗 비주얼 살롱</p>' +
+        '<h1 class="home-hero-name" id="home-hero-name">Ciel<b>thea</b></h1>' +
+        '<p class="home-hero-line">새 작품과 작업 과정을 사진으로 가장 먼저</p>' +
+      '</div>' +
+    '</section>';
+  }
+
   function renderHome() {
     var list = state.posts.slice();
     if (state.hashtag) {
@@ -1468,7 +1483,8 @@
           String(p.caption || '').toLowerCase().indexOf('#' + t) !== -1;
       });
     }
-    var html = '<div class="view-head"><div><h1 class="page-title">피드</h1><p class="page-sub">새 작품을 가장 먼저</p></div>' +
+    var html = homeHeroHtml() +
+      '<div class="view-head"><div><h2 class="page-title">피드</h2><p class="page-sub">새 작품을 가장 먼저</p></div>' +
       '<button type="button" class="btn ghost small" data-action="refresh">새로고침</button></div>' +
       pendingNoticeHtml();
     if (state.hashtag) {

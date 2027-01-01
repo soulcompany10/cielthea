@@ -269,6 +269,38 @@ img, video, iframe { max-width: 100%; display: block; }
 .page-title { font-family: var(--serif); font-size: 26px; font-weight: 600; margin: 0; letter-spacing: .01em; }
 .page-sub { color: var(--muted); font-size: 13px; margin: 2px 0 0; }
 
+/* ------------------------------------------------------------------ home hero (시안 Q 로고 메인 비주얼) */
+
+.home-hero {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;
+  margin: 12px 12px 14px; padding: 26px 20px 22px;
+  border: 1px solid #EADFC6; border-radius: 24px;
+  background:
+    radial-gradient(120% 90% at 50% 0%, #FFFDF8 0%, rgba(255, 253, 248, 0) 62%),
+    linear-gradient(180deg, #FBF7EE 0%, #F7F1E3 100%);
+  box-shadow: 0 1px 2px rgba(20, 18, 24, .03), 0 14px 34px rgba(176, 141, 79, .10);
+}
+.home-hero-mark {
+  width: 128px; height: 128px; flex: 0 0 auto; overflow: hidden;
+  border-radius: 30px; border: 1px solid rgba(176, 141, 79, .35); background: #FBF7EE;
+  box-shadow: 0 10px 24px rgba(140, 109, 51, .16);
+}
+.home-hero-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.home-hero-copy { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.home-hero-kicker { margin: 0; font-size: 10.5px; font-weight: 700; letter-spacing: .18em; color: var(--gold-2); }
+.home-hero-name {
+  margin: 0; font-family: var(--serif); font-size: 34px; font-weight: 600; line-height: 1.05; letter-spacing: .02em; color: var(--ink);
+}
+.home-hero-name b { font-weight: 600; color: var(--gold); }
+.home-hero-line { margin: 2px 0 0; font-size: 13px; color: var(--ink-2); }
+
+@media (min-width: 960px) {
+  .home-hero { flex-direction: row; text-align: left; gap: 24px; margin: 0 0 16px; padding: 26px 30px; }
+  .home-hero-mark { width: 144px; height: 144px; border-radius: 34px; }
+  .home-hero-copy { align-items: flex-start; }
+  .home-hero-name { font-size: 38px; }
+}
+
 .filter-bar {
   display: flex; align-items: center; gap: 8px; margin: 0 14px 12px;
   background: var(--violet-soft); border: 1px solid var(--violet-line); color: #4B3FA5;
@@ -534,6 +566,9 @@ img, video, iframe { max-width: 100%; display: block; }
   border-top: 1px solid var(--line); color: var(--ink-2); font-size: 13.5px;
 }
 .site-footer h2 { font-family: var(--serif); font-size: 22px; font-weight: 600; margin: 0 0 10px; }
+.about-head { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; }
+.about-head h2 { margin: 0; }
+.about-logo { width: 52px; height: 52px; flex: 0 0 auto; border-radius: 14px; border: 1px solid #EADFC6; background: #FBF7EE; object-fit: cover; }
 .about-block p { margin: 0 0 10px; max-width: 720px; line-height: 1.7; }
 .about-block a { color: var(--violet); font-weight: 600; }
 .about-facts { display: grid; gap: 6px; margin: 14px 0 22px; }
@@ -778,6 +813,12 @@ button.mood-badge:hover { border-color: var(--violet); }
 .pay-method .pm-main { flex: 1; min-width: 0; }
 .pay-method .pm-main b { display: block; font-size: 13.5px; }
 .pay-method .pm-main span { font-size: 11.5px; color: var(--muted); }
+.pay-method.is-main { border-color: var(--gold); background: linear-gradient(180deg, #FFFDF8 0%, #FFF8EC 100%); box-shadow: 0 0 0 3px rgba(176, 141, 79, .10); }
+.pay-method.is-main .pm-logo.gl { background: #E7F3FC; color: #0070BA; }
+.pay-method .pm-main-tag {
+  display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px; vertical-align: 1px;
+  font-size: 10px; font-weight: 800; letter-spacing: .02em; color: #fff; background: linear-gradient(135deg, #C3A062, #9C7A3C);
+}
 .pay-slot-note { font-size: 11.5px; color: var(--muted); padding: 10px 18px 0; line-height: 1.6; }
 .pay-slot-note code { background: #F5F4F2; padding: 1px 5px; border-radius: 5px; font-size: 11px; }
 
