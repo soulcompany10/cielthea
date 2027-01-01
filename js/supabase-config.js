@@ -6,6 +6,10 @@
  * 3) 아래 url 과 anonKey 에 붙여넣고 저장하면, 앱이 자동으로
  *    체험(데모) 모드 → 실제 서버(멀티 유저) 모드로 바뀝니다.
  *
+ * 2027-01-01 연결 완료: 프로젝트 cielthea (KyoyukNote 조직 · Free 플랜 · Northeast Asia (Seoul) ap-northeast-2)
+ *   Project ref: wxwunfqtfzaituolbuvy · schema.sql 적용 완료(테이블 10 · RLS 10 · 정책 32 · 함수 8 · media 버킷)
+ *   비밀 키(secret · service_role)는 절대 여기 넣지 않습니다. 금고에만 보관합니다.
+ *
  * 비워 두면 체험(데모) 모드: 이 브라우저의 localStorage에만 저장됩니다.
  *
  * anon key 는 공개되어도 안전한 키입니다. 실제 보안은 supabase/schema.sql 의
@@ -13,8 +17,8 @@
  * (service_role 키는 절대 여기 넣지 마세요.)
  */
 window.CIELTHEA_SUPABASE_CONFIG = {
-  url: '',
-  anonKey: '',
+  url: 'https://wxwunfqtfzaituolbuvy.supabase.co',
+  anonKey: 'sb_publishable_OgUS1SGdsDOYogeV9EoWzg_zoWU9swL',
 
   /* 멤버십 요금 (원). DB 기본값도 같습니다
    *   signup_fee_amount = 200000, membership_amount = 100000, membership_plan = 'signup200k_monthly100k'
