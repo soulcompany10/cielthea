@@ -17,6 +17,11 @@
   var USD_SIGNUP_REF = 200;
   var USD_FIRST_REF = USD_SIGNUP_REF + USD_REF;
   var HOME_LOGO_URL = 'assets/avatar-cielthea.webp';
+  /* 국내 계좌이체 가입 신청 접수 메일 (계좌번호는 메일 회신으로만 안내 · 화면에 미노출) */
+  var TRANSFER_EMAIL = 'jasshein@gmail.com';
+  var TRANSFER_MAILTO = 'mailto:jasshein@gmail.com'
+    + '?subject=' + encodeURIComponent('[Cielthea] 계좌이체 가입 신청')
+    + '&body=' + encodeURIComponent('가입 아이디(@): \n입금자명: ');
   var backend = window.CieltheaBackend.create();
 
   var state = {
@@ -685,7 +690,7 @@
     if (links.krCard) {
       krSlot = '<a class="btn ghost small" href="' + esc(links.krCard) + '" target="_blank" rel="noopener">결제 페이지 열기</a>';
     } else {
-      krSlot = '<span class="status-chip pending">연동 슬롯 준비됨</span>';
+      krSlot = '<span class="status-chip pending">국내 PG 심사 중</span>';
     }
     if (links.globalCard) {
       glSlot = '<a class="btn gold small" href="' + esc(links.globalCard) + '" target="_blank" rel="noopener" aria-label="PayPal 구독 결제 페이지 열기">PayPal로 결제하기</a>';
@@ -729,8 +734,20 @@
       '<div class="pay-methods">' +
       '<div class="pay-method is-main"><span class="pm-logo gl">PP</span><div class="pm-main"><b>PayPal 해외 결제 <span class="pm-main-tag">1순위</span></b><span>PayPal Subscriptions · USD ' + USD_SIGNUP_REF + ' signup + USD ' + USD_REF + ' / month · 첫 결제 합계 USD ' + USD_FIRST_REF + ' · 해외 Visa / Mastercard</span></div>' + glSlot + '</div>' +
       '<div class="pay-method"><span class="pm-logo kr">KR</span><div class="pm-main"><b>한국 카드 정기결제</b><span>토스페이먼츠 / 포트원(PortOne) 정기결제 · 빌링 (신용 · 체크카드) · 가입비 ' + SIGNUP_FEE_TEXT + '원 + 월 ' + FEE_TEXT + '원</span></div>' + krSlot + '</div>' +
+      '<div class="pay-transfer">' +
+      '<b class="pay-transfer-head">계좌이체로 먼저 가입하기</b>' +
+      '<p>카드 정기결제는 국내 PG 심사 준비 중이에요. 지금 바로 가입을 원하시면 <b>계좌이체</b>로 신청할 수 있어요.</p>' +
+      '<a class="btn primary small block pay-transfer-btn" href="' + esc(TRANSFER_MAILTO) + '">' + TRANSFER_EMAIL + '으로 신청 메일 보내기</a>' +
+      '<ul>' +
+      '<li><b>' + TRANSFER_EMAIL + '</b> 으로 가입하실 <b>@아이디</b>와 <b>입금자명</b>을 보내 주세요.</li>' +
+      '<li>확인되는 대로 <b>입금 계좌</b>와 결제 안내를 메일로 회신해 드려요.</li>' +
+      '<li>첫 결제 <b>' + FIRST_FEE_TEXT + '원</b>(가입비 ' + SIGNUP_FEE_TEXT + '원 + 첫 달 ' + FEE_TEXT + '원) · 이후 매월 ' + FEE_TEXT + '원</li>' +
+      '<li>입금이 확인되면 멤버십이 바로 활성화돼요.</li>' +
+      '</ul>' +
+      '<small class="pay-transfer-biz">사업자등록번호 677-07-01579 · 솔컴퍼니</small>' +
       '</div>' +
-      '<p class="pay-slot-note">결제 링크가 연결되면 위 버튼으로 결제 페이지가 열려요. 카드 정보는 결제 대행사에서만 처리하고 이 앱에는 저장하지 않아요. <button type="button" class="link-btn" data-action="open-terms">이용 규정</button> · <button type="button" class="link-btn" data-action="open-privacy">개인정보 처리방침</button> · <a class="link-btn" href="refund.html" target="_blank" rel="noopener">환불 및 정기구독 해지 정책</a></p>' +
+      '</div>' +
+      '<p class="pay-slot-note">카드 결제 링크가 연결되면 위 버튼으로 결제 페이지가 열려요. 국내 가입은 위 계좌이체 신청으로도 바로 시작할 수 있어요. 카드 정보는 결제 대행사에서만 처리하고 이 앱에는 저장하지 않아요. <button type="button" class="link-btn" data-action="open-terms">이용 규정</button> · <button type="button" class="link-btn" data-action="open-privacy">개인정보 처리방침</button> · <a class="link-btn" href="refund.html" target="_blank" rel="noopener">환불 및 정기구독 해지 정책</a></p>' +
       demoBox +
       '<div style="height:16px"></div>'
     );
