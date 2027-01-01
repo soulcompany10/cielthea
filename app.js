@@ -93,6 +93,16 @@
     return !!(state.me && state.me.role === 'admin' && !state.me.isBanned);
   }
 
+  /* 공개 화면의 '공식' 배지·금색 아바타는 공식 계정(@cielthea)에만 붙입니다.
+   * 운영자 개인 계정(role 이 admin 이어도 handle 이 cielthea 가 아닌 계정)은
+   * 남에게 일반 개인 계정처럼 보이도록 프로필·피드·댓글·방명록에서 공식 표시를 하지 않습니다.
+   * (본인만 보는 사이드바 '관리자' 메뉴와 #/admin 관리자 화면은 그대로 유지) */
+  var OFFICIAL_HANDLE = 'cielthea';
+
+  function isPublicOfficial(p) {
+    return !!(p && p.role === 'admin' && String(p.handle || '').toLowerCase() === OFFICIAL_HANDLE);
+  }
+
   function isActiveMember(me) {
     if (!me || me.isBanned || me.membershipStatus === 'banned') return false;
     if (me.role === 'admin') return true;
@@ -232,7 +242,7 @@
   }
 
   function avatarBodyClass(p, st, extra) {
-    return 'avatar ' + ((p && p.role === 'admin') ? 'gold' : 'violet') + (st.bg !== 'none' ? ' bg-' + st.bg : '') + (extra ? ' ' + extra : '');
+    return 'avatar ' + (isPublicOfficial(p) ? 'gold' : 'violet') + (st.bg !== 'none' ? ' bg-' + st.bg : '') + (extra ? ' ' + extra : '');
   }
 
   function avatarHtml(p, extra) {
@@ -1417,7 +1427,7 @@
       avatarBtn(a, '', 'data-action="open-profile" data-handle="' + esc(a.handle || '') + '" aria-label="' + esc(a.displayName || a.handle || '') + ' 프로필 보기"') +
       '<div class="who">' +
       '<div class="who-top"><span class="name">' + esc(a.displayName || a.handle) + '</span>' +
-      (a.role === 'admin' ? '<span class="role-tag">공식</span>' : '') +
+      (isPublicOfficial(a) ? '<span class="role-tag">공식</span>' : '') +
       (post.brand && post.brand !== 'Cielthea' ? '<span class="brand-tag">' + esc(post.brand) + '</span>' : '') +
       '</div>' +
       '<div class="sub">@' + esc(a.handle) + ' · ' + esc(post.brand || 'Cielthea') + ' · ' + esc(fmtTime(post.createdAt)) + '</div>' +
@@ -1638,8 +1648,8 @@
     }
 
     var chips = '';
-    if (p.role === 'admin') chips += '<span class="mini-chip gold">공식 Cielthea</span>';
-    if (isMe && me.role === 'admin') chips += '<span class="mini-chip ok">관리자 평생 무료 프리패스</span>';
+    if (isPublicOfficial(p)) chips += '<span class="mini-chip gold">공식 Cielthea</span>';
+    if (isMe && me.role === 'admin' && isPublicOfficial(me)) chips += '<span class="mini-chip ok">관리자 평생 무료 프리패스</span>';
     else if (isMe && isActiveMember(me)) chips += '<span class="mini-chip ok">멤버십 활동 중</span>';
     else if (isMe) chips += '<span class="mini-chip danger">' + (membershipExpired(me) ? '멤버십 기간 만료' : '멤버십 시작 전') + '</span>';
     if (isMe && me.role !== 'admin') {
