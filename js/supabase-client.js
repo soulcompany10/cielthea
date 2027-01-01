@@ -27,7 +27,7 @@
 
   var LS_DB = 'cielthea_db_v1';
   var LS_SESSION = 'cielthea_session_v1';
-  var SEED_VERSION = 'cielthea-q-2027-01-01d';
+  var SEED_VERSION = 'cielthea-q-2027-01-01e';
   var STORAGE_BUCKET = 'media';
   var DEFAULT_SIGNUP_FEE = 100000;
   var DEFAULT_FEE = 50000;
@@ -368,16 +368,8 @@
     });
     var likes = (seed.likes || []).map(function (l) { return { postId: l.postId, userId: l.userId, createdAt: '2026-12-26T10:00:00+09:00' }; });
     var comments = (seed.comments || []).map(function (c) { return clone(c); });
-    var follows = [
-      { followerId: 'u-demo-mira', followingId: official.id, createdAt: '2026-12-21T09:10:00+09:00' },
-      { followerId: 'u-demo-jun', followingId: official.id, createdAt: '2026-12-21T09:20:00+09:00' },
-      { followerId: official.id, followingId: 'u-demo-mira', createdAt: '2026-12-22T10:00:00+09:00' }
-    ];
-
-    var guestbook = [
-      { id: 'g-demo-1', ownerId: official.id, authorId: 'u-demo-mira', body: '첫 게시물 멋져요! 응원할게요.', createdAt: '2026-12-22T10:00:00+09:00' },
-      { id: 'g-demo-2', ownerId: official.id, authorId: 'u-demo-jun', body: '새 작품 기다릴게요.', createdAt: '2026-12-24T18:30:00+09:00' }
-    ];
+    var follows = [];
+    var guestbook = [];
 
     return {
       version: 1, seedVersion: SEED_VERSION, seededAt: nowIso(),

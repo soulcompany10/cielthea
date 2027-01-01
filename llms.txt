@@ -15,13 +15,14 @@
 - 프로필: 게시물, 릴스(영상), 저장함, 방명록(Guestbook), 오늘의 기분(Mood) 한 줄, 아바타 꾸미기
 - 브랜드: `Cielthea` (프라이빗 비주얼 피드 살롱)
 
-## 대표 게시물 (시드 게시물 5개)
+## 대표 게시물 (시드 게시물 6개)
 
 - [Cielthea, 오늘 문을 열었어요](https://soulcompany10.github.io/cielthea/#/post/seed-door): 닫혀 있던 아치 문을 천천히 열고 첫인사를 건네는 공지
 - [프렌치 살롱 골드 테이블과 촛대](https://soulcompany10.github.io/cielthea/#/post/seed-salon-gold): 아이보리 벽 패널 앞 골드 테이블과 촛대 두 개, 짙은 남색 커튼
 - [겨울 정원의 흰 장미](https://soulcompany10.github.io/cielthea/#/post/seed-winter-roses): 서리가 내려앉은 겨울 정원에 핀 흰 장미
 - [대리석 위 빈티지 유리 향수병과 빛](https://soulcompany10.github.io/cielthea/#/post/seed-marble-perfume): 흰 대리석 위 유리 향수병에 창빛이 흩어지는 장면
 - [리본으로 묶은 아이보리 초대장 상자](https://soulcompany10.github.io/cielthea/#/post/seed-ivory-invitation): 샴페인 골드 리본으로 묶은 아이보리 린넨 초대장 상자
+- [별이 뜨는 밤의 창가 실루엣](https://soulcompany10.github.io/cielthea/#/post/seed-night-window): 아치 창 너머 별이 뜬 짙은 남색 밤과 창가의 흰 장미, 촛불
 
 ## 자주 묻는 질문
 

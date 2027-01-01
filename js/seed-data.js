@@ -83,6 +83,19 @@
       ],
       cta: { label: '', url: '', shop: '' },
       createdAt: '2026-12-27T15:10:00+09:00'
+    },
+    {
+      id: 'seed-night-window',
+      title: '별이 뜨는 밤의 창가 실루엣',
+      caption: '아치 창 너머로 별이 뜬 짙은 남색 밤이 펼쳐져 있어요. 창가에 놓인 흰 장미와 촛불이 별빛과 나란히 앉아 있어요. 불을 낮추고 이 창을 오래 바라보는 밤이 좋아요.',
+      hashtags: ['Cielthea', 'Night', 'NightWindow'],
+      categories: ['Space'],
+      brand: 'Cielthea',
+      media: [
+        { type: 'image', url: 'assets/posts/ciel07-night-window.webp', width: 1000, height: 1000 }
+      ],
+      cta: { label: '', url: '', shop: '' },
+      createdAt: '2026-12-26T22:00:00+09:00'
     }
   ];
 
@@ -92,22 +105,11 @@
     { id: 'u-demo-jun', handle: 'demo_jun', displayName: '체험 회원 준', email: 'jun@demo.cielthea', password: 'demo1234' }
   ];
 
-  /* 데모 시드 댓글 */
-  var DEMO_COMMENTS = [
-    { id: 'c-demo-1', postId: 'seed-winter-roses', userId: 'u-demo-mira', body: '서리 앉은 장미가 정말 고와요. 겨울에 이런 꽃을 볼 줄 몰랐어요.', createdAt: '2026-12-29T13:12:00+09:00' },
-    { id: 'c-demo-3', postId: 'seed-marble-perfume', userId: 'u-demo-mira', body: '대리석 위 무지갯빛이 예뻐요.', createdAt: '2026-12-28T18:02:00+09:00' }
-  ];
+  /* 시드 댓글 · 좋아요는 전부 비어 있습니다 (2027-01-01 대표님 지시: 사람이 누른 것이 아닌 초기 좋아요·댓글 0건) */
+  var DEMO_COMMENTS = [];
 
-  /* 데모 시드 좋아요 (userIds) */
-  var DEMO_LIKES = [
-    { postId: 'seed-door', userId: 'u-demo-mira' },
-    { postId: 'seed-salon-gold', userId: 'u-demo-mira' },
-    { postId: 'seed-winter-roses', userId: 'u-demo-mira' },
-    { postId: 'seed-winter-roses', userId: 'u-demo-jun' },
-    { postId: 'seed-marble-perfume', userId: 'u-demo-mira' },
-    { postId: 'seed-marble-perfume', userId: 'u-demo-jun' },
-    { postId: 'seed-ivory-invitation', userId: 'u-demo-jun' }
-  ];
+  /* 시드 좋아요 (userIds) — 초기 좋아요 0건 */
+  var DEMO_LIKES = [];
 
   var CATEGORIES = ['Notice', 'Space', 'Botanical', 'Object', 'Salon'];
   var BRANDS = ['Cielthea'];
