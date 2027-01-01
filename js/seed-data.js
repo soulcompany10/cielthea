@@ -46,19 +46,6 @@
       createdAt: '2026-12-30T19:40:00+09:00'
     },
     {
-      id: 'seed-winter-roses',
-      title: '겨울 정원의 흰 장미',
-      caption: '서리가 내려앉은 흰 장미들이 한데 모여 피었어요. 잎마다 하얗게 앉은 서리와 아이보리빛 꽃잎이 겹겹이 빛을 받아요. 겨울 정원이라서 꽃빛이 더 조용해 보여요.',
-      hashtags: ['Cielthea', 'Botanical', 'WhiteRoses'],
-      categories: ['Botanical'],
-      brand: 'Cielthea',
-      media: [
-        { type: 'image', url: 'assets/posts/ciel04-winter-roses.webp', width: 1000, height: 1000 }
-      ],
-      cta: { label: '', url: '', shop: '' },
-      createdAt: '2026-12-29T11:20:00+09:00'
-    },
-    {
       id: 'seed-marble-perfume',
       title: '대리석 위 빈티지 유리 향수병과 빛',
       caption: '흰 대리석 위에 빈티지 유리 향수병을 올려 두었어요. 창으로 들어온 빛이 유리를 지나면서 대리석 위에 무지갯빛을 흩어 놓아요. 짙은 남색 벽과 하얀 대리석이 만나는 자리가 참 좋아요.',
@@ -89,7 +76,7 @@
       title: '별이 뜨는 밤의 창가 실루엣',
       caption: '아치 창 너머로 별이 뜬 짙은 남색 밤이 펼쳐져 있어요. 창가에 놓인 흰 장미와 촛불이 별빛과 나란히 앉아 있어요. 불을 낮추고 이 창을 오래 바라보는 밤이 좋아요.',
       hashtags: ['Cielthea', 'Night', 'NightWindow'],
-      categories: ['Space'],
+      categories: ['Night'],
       brand: 'Cielthea',
       media: [
         { type: 'image', url: 'assets/posts/ciel07-night-window.webp', width: 1000, height: 1000 }
@@ -111,7 +98,7 @@
   /* 시드 좋아요 (userIds) — 초기 좋아요 0건 */
   var DEMO_LIKES = [];
 
-  var CATEGORIES = ['Notice', 'Space', 'Botanical', 'Object', 'Salon'];
+  var CATEGORIES = ['Notice', 'Space', 'Object', 'Salon', 'Night'];
   var BRANDS = ['Cielthea'];
 
   var SEED = {

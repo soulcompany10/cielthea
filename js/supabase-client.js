@@ -27,7 +27,7 @@
 
   var LS_DB = 'cielthea_db_v1';
   var LS_SESSION = 'cielthea_session_v1';
-  var SEED_VERSION = 'cielthea-q-2027-01-01e';
+  var SEED_VERSION = 'cielthea-q-2027-01-01f';
   var STORAGE_BUCKET = 'media';
   var DEFAULT_SIGNUP_FEE = 100000;
   var DEFAULT_FEE = 50000;

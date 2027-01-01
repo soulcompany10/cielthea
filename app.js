@@ -772,7 +772,7 @@
     if (!isActiveMember(state.me)) { toast('멤버십(가입비 ' + SIGNUP_FEE_TEXT + '원 + 월 갱신비 ' + FEE_TEXT + '원)을 시작하면 글을 쓸 수 있어요.'); openPayModal(); return; }
     state.draft = { images: [], video: null, embed: null, processing: 0 };
     state.createBusy = false;
-    var catHtml = (SEED.categories || ['Notice', 'Space', 'Botanical', 'Object', 'Salon']).map(function (c) {
+    var catHtml = (SEED.categories || ['Notice', 'Space', 'Object', 'Salon', 'Night']).map(function (c) {
       return '<label class="check-row" style="display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-2);padding:5px 10px;border-radius:999px;font-size:12.5px"><input type="checkbox" name="pcat" value="' + esc(c) + '" style="width:15px;height:15px;margin:0">' + esc(c) + '</label>';
     }).join(' ');
     var brandHtml = (SEED.brands || ['Cielthea']).map(function (b) {
@@ -792,7 +792,7 @@
       '<div class="form-body">' +
       '<label class="field"><span>제목 (선택)</span><input type="text" id="p-title" maxlength="120" placeholder="예: 프렌치 살롱 골드 테이블과 촛대"></label>' +
       '<label class="field"><span>설명</span><textarea id="p-caption" maxlength="2000" placeholder="어떤 작품인지 편하게 적어 주세요. 해시태그는 아래 칸에 따로 적어도 돼요."></textarea></label>' +
-      '<label class="field"><span>해시태그 (띄어쓰기로 구분)</span><input type="text" id="p-tags" placeholder="Cielthea Botanical WhiteRoses"></label>' +
+      '<label class="field"><span>해시태그 (띄어쓰기로 구분)</span><input type="text" id="p-tags" placeholder="Cielthea Night WindowLight"></label>' +
       '<div class="field"><span>카테고리</span><div style="display:flex;gap:6px;flex-wrap:wrap">' + catHtml + '</div></div>' +
       '<label class="field"><span>브랜드</span><select id="p-brand">' + brandHtml + '</select></label>' +
       '<div class="field-row">' +
@@ -1527,7 +1527,7 @@
 
   function renderExplore() {
     var brands = ['All'].concat(SEED.brands || ['Cielthea']);
-    var cats = ['All'].concat(SEED.categories || ['Notice', 'Space', 'Botanical', 'Object', 'Salon']);
+    var cats = ['All'].concat(SEED.categories || ['Notice', 'Space', 'Object', 'Salon', 'Night']);
     var brandChips = brands.map(function (b) {
       return '<button type="button" class="chip ' + (state.explore.brand === b ? 'is-on' : '') + '" data-action="explore-brand" data-value="' + esc(b) + '">' + esc(b) + '</button>';
     }).join('');
