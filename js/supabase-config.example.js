@@ -9,11 +9,11 @@ window.CIELTHEA_SUPABASE_CONFIG = {
   url: 'https://YOUR-PROJECT-REF.supabase.co',
   anonKey: 'YOUR_SUPABASE_ANON_PUBLISHABLE_KEY',
 
-  signupFee: 200000,     // 가입비 (1회 · 원)
+  signupFee: 400000,     // 가입비 (1회 · 원)
   membershipFee: 100000,  // 월 갱신비 (30일마다 · 원)
 
   paymentLinks: {
-    krCard: '',      // 예: 토스페이먼츠 / 포트원(PortOne) 정기결제 · 빌링 링크 (가입비 200,000원 + 월 100,000원)
-    globalCard: 'https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-2JA06348TN2900155NM3ZLEI'   // 예: PayPal Subscriptions · Gumroad Membership 링크 (KRW 200,000 + 100,000 / mo · USD 200 signup + USD 100 / mo · 첫 결제 합계 USD 300)
+    krCard: '',      // 예: 토스페이먼츠 / 포트원(PortOne) 정기결제 · 빌링 링크 (가입비 400,000원 + 월 100,000원)
+    globalCard: 'https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-8WC08804RA5003133NM32UAI'   // 예: PayPal Subscriptions · Gumroad Membership 링크 (KRW 400,000 + 100,000 / mo · USD 400 signup + USD 100 / mo · 첫 결제 합계 USD 500)
   }
 };

@@ -7,14 +7,14 @@
 
   var SEED = window.CIELTHEA_SEED || {};
   var CFG = window.CIELTHEA_SUPABASE_CONFIG || {};
-  var SIGNUP_FEE = (typeof CFG.signupFee === 'number' && CFG.signupFee > 0) ? CFG.signupFee : 200000;
+  var SIGNUP_FEE = (typeof CFG.signupFee === 'number' && CFG.signupFee > 0) ? CFG.signupFee : 400000;
   var MEMBERSHIP_FEE = (typeof CFG.membershipFee === 'number' && CFG.membershipFee > 0) ? CFG.membershipFee : 100000;
   var FEE_TEXT = MEMBERSHIP_FEE.toLocaleString('ko-KR');
   var SIGNUP_FEE_TEXT = SIGNUP_FEE.toLocaleString('ko-KR');
   var FIRST_FEE = SIGNUP_FEE + MEMBERSHIP_FEE;
   var FIRST_FEE_TEXT = FIRST_FEE.toLocaleString('ko-KR');
   var USD_REF = 100;
-  var USD_SIGNUP_REF = 200;
+  var USD_SIGNUP_REF = 400;
   var USD_FIRST_REF = USD_SIGNUP_REF + USD_REF;
   var HOME_LOGO_URL = 'assets/avatar-cielthea.webp';
   /* 국내 계좌이체 가입 신청 접수 메일 (계좌번호는 메일 회신으로만 안내 · 화면에 미노출) */
@@ -51,7 +51,7 @@
     authInfo: '',
     draft: null,
     createBusy: false,
-    payPlan: 'signup200k_monthly100k',
+    payPlan: 'signup400k_monthly100k',
     confirmResolver: null,
     embedTimer: null
   };
@@ -2033,7 +2033,7 @@
         if (state.me && profile) { try { state.me = profile; } catch (e) { /* ignore */ } }
         if (!profile) {
           profile = await backend.getProfileByHandle((SEED.officialProfile && SEED.officialProfile.handle) || 'cielthea');
-          if (!profile) { state.profileVirtual = true; profile = Object.assign({ bio: '', linkUrl: '', avatarUrl: '', role: 'admin', membershipStatus: 'active', signupFeeAmount: SIGNUP_FEE, membershipAmount: MEMBERSHIP_FEE, membershipPlan: 'signup200k_monthly100k', signupFeePaidAt: null, subscriptionExpiresAt: null, createdAt: new Date().toISOString() }, SEED.officialProfile || { id: 'u-cielthea', handle: 'cielthea', displayName: 'Cielthea' }); }
+          if (!profile) { state.profileVirtual = true; profile = Object.assign({ bio: '', linkUrl: '', avatarUrl: '', role: 'admin', membershipStatus: 'active', signupFeeAmount: SIGNUP_FEE, membershipAmount: MEMBERSHIP_FEE, membershipPlan: 'signup400k_monthly100k', signupFeePaidAt: null, subscriptionExpiresAt: null, createdAt: new Date().toISOString() }, SEED.officialProfile || { id: 'u-cielthea', handle: 'cielthea', displayName: 'Cielthea' }); }
         }
       } else {
         profile = await backend.getProfileByHandle(handle);
